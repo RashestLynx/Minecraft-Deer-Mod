@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -155,6 +156,30 @@ public class DeerGameTest {
 		check(helper, spawnWeight(helper, Biomes.DESERT, DeerMod.DEER) == 0, "deer should not spawn in deserts");
 		check(helper, spawnWeight(helper, Biomes.SNOWY_PLAINS, DeerMod.REINDEER) == 1, "reindeer should rarely spawn in snowy plains");
 		check(helper, spawnWeight(helper, Biomes.FOREST, DeerMod.REINDEER) == 0, "reindeer should not spawn in forests");
+		helper.succeed();
+	}
+
+	/** Deep snow covers the grass that other animals look for. */
+	@GameTest
+	public void reindeerSpawnOnSnow(final GameTestHelper helper) {
+		BlockPos at = helper.absolutePos(CENTER);
+		helper.setBlock(CENTER.below(), Blocks.SNOW_BLOCK);
+		boolean snow = helper.getLevel().getBlockState(at.below()).is(net.minecraft.tags.BlockTags.SNOW);
+		check(helper, snow && Reindeer.checkSpawnRules(DeerMod.REINDEER, helper.getLevel(), EntitySpawnReason.SPAWNER, at, helper.getLevel().getRandom()) == (helper.getLevel().getRawBrightness(at, 0) > 8),
+			"reindeer should spawn on a block of snow in the light");
+		helper.setBlock(CENTER.below(), Blocks.STONE);
+		check(helper, !Reindeer.checkSpawnRules(DeerMod.REINDEER, helper.getLevel(), EntitySpawnReason.NATURAL, at, helper.getLevel().getRandom()), "but not on stone");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void feedingHealsATameReindeer(final GameTestHelper helper) {
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		Reindeer reindeer = tamed(helper, player);
+		reindeer.setHealth(10);
+		use(player, reindeer, Items.GOLDEN_CARROT);
+		check(helper, reindeer.getHealth() > 10, "a golden carrot should heal it, health is " + reindeer.getHealth());
+		check(helper, player.getMainHandItem().getCount() == 63, "one carrot should be eaten");
 		helper.succeed();
 	}
 }

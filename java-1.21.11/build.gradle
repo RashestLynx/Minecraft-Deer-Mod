@@ -1,0 +1,27 @@
+plugins {
+	id 'fabric-loom' version '1.14.10'
+	id 'java'
+}
+base { archivesName = 'deer-mod' }
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'deermod-test'
+		eula = true
+	}
+}
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+java { sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21; withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+jar { from('LICENSE') { rename { "${it}_deer-mod" } } }
+tasks.named('runGameTest') { doFirst { delete layout.buildDirectory.dir('run/gameTest/world') } }

@@ -69,7 +69,7 @@ public class DeerMod implements ModInitializer {
 		FabricDefaultAttributeRegistry.register(DEER, Deer.createAttributes());
 		FabricDefaultAttributeRegistry.register(REINDEER, Reindeer.createAttributes());
 		SpawnPlacements.register(DEER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
-		SpawnPlacements.register(REINDEER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+		SpawnPlacements.register(REINDEER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Reindeer::checkSpawnRules);
 
 		// Cows are weight 8 in groups of 4. Reindeer are weight 1 and always alone.
 		BiomeModifications.addSpawn(BiomeSelectors.tag(SPAWNS_DEER), MobCategory.CREATURE, DEER, 10, 2, 4);

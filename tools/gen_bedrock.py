@@ -7,7 +7,7 @@ import gen_assets as A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "bedrock"); BP, RP = os.path.join(OUT, "deer_BP"), os.path.join(OUT, "deer_RP")
-FMT = "1.26.30"; VERSION = [1, 1, 0]; ENGINE = [1, 26, 30]
+FMT = "1.26.30"; VERSION = [1, 2, 0]; ENGINE = [1, 26, 30]
 UUID = dict(bp="6d0f4b0e-3c0f-4c55-9f52-0f6f0b7d1a01", bpm="a3b0d2c7-51d8-4b0b-8a0e-6f1f4f9c1a02",
             rp="c1e2a9d4-7f36-4e0b-b7a5-2d8c5e3b1a03", rpm="f7a4c6b8-0e92-4d3a-9c61-8b7e2d5f1a04",
             script="2b9d5e13-84c7-4f6a-a1d2-7c3e9f0b1a05")
@@ -237,9 +237,9 @@ def main():
     desc = "Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly."
     w(BP, "manifest.json", {"format_version": 2, "header": hdr("Deer Mod", UUID["bp"], desc), "modules": [
         {"type": "data", "uuid": UUID["bpm"], "version": VERSION},
-        {"type": "script", "language": "javascript", "entry": "scripts/reindeer_flight.js", "uuid": UUID["script"], "version": VERSION}],
-        "dependencies": [{"uuid": UUID["rp"], "version": VERSION}, {"module_name": "@minecraft/server", "version": "2.0.0"}]})
-    os.makedirs(f"{BP}/scripts", exist_ok=True); shutil.copy(os.path.join(ROOT, "tools/reindeer_flight.js"), f"{BP}/scripts/")
+        {"type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": UUID["script"], "version": VERSION}],
+        "dependencies": [{"uuid": UUID["rp"], "version": VERSION}, {"module_name": "@minecraft/server", "version": "2.8.0"}]})
+    os.makedirs(f"{BP}/scripts", exist_ok=True); [shutil.copy(os.path.join(ROOT, "tools", f), f"{BP}/scripts/") for f in ("main.js", "reindeer_flight.js", "living_seasons.js")]
     w(RP, "manifest.json", {"format_version": 2, "header": hdr("Deer Mod Resources", UUID["rp"], desc), "modules": [{"type": "resources", "uuid": UUID["rpm"], "version": VERSION}]})
     w(BP, "entities/deer.json", deer()); w(BP, "entities/reindeer.json", reindeer())
     w(BP, "spawn_rules/deer.json", spawn("deer", 8, 2, 4, {"all_of": [tag("animal"), tag("frozen", False), tag("cold", False), {"any_of": [tag("forest"), tag("taiga"), tag("plains")]}]}))

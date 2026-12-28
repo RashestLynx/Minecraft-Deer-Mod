@@ -7,6 +7,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -33,6 +35,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -71,6 +74,12 @@ public class Reindeer extends TamableAnimal implements Saddleable {
 		this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+	}
+
+	/** Where a cow could be, and on deep snow too. */
+	public static boolean checkSpawnRules(final EntityType<Reindeer> type, final LevelAccessor level, final EntitySpawnReason reason, final BlockPos pos, final RandomSource random) {
+		return Animal.checkAnimalSpawnRules(type, level, reason, pos, random)
+			|| level.getBlockState(pos.below()).is(BlockTags.SNOW) && Animal.isBrightEnoughToSpawn(level, pos);
 	}
 
 	// ---- taming, feeding, saddling

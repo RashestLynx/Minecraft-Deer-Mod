@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "deermod",
+	"version": "${version}",
+	"name": "Deer Mod",
+	"description": "Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly.",
+	"authors": [],
+	"license": "MIT",
+	"icon": "assets/deermod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.deermod.DeerMod"],
+		"client": ["io.github.deermod.client.DeerModClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"breaks": {
+		"living_seasons": "<3.0.0"
+	}
+}

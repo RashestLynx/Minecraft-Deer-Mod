@@ -15,22 +15,31 @@ Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly. O
 
 | | For | Direct download |
 |---|---|---|
-| **Java** (1.0.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ deer-mod-java-26.4.1-v1.0.0.jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-26.4.1-v1.0.0.jar)** |
-| **Bedrock** (1.1.0) | Bedrock 1.26.30 or newer | **[⬇ deer-mod-bedrock-v1.1.0.mcaddon](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-bedrock-v1.1.0.mcaddon)** |
+| **Java** (1.1.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ deer-mod-java-26.4.1-v1.1.0.jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-26.4.1-v1.1.0.jar)** |
+| **Java** (1.1.0) | Minecraft Java Edition 1.21.11, the version Living Seasons is for, with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ deer-mod-java-1.21.11-v1.1.0.jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-1.21.11-v1.1.0.jar)** |
+| **Bedrock** (1.2.0) | Bedrock 1.26.30 or newer | **[⬇ deer-mod-bedrock-v1.2.0.mcaddon](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-bedrock-v1.2.0.mcaddon)** |
 
-Playing with [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season)? The deer and reindeer are already in it, so don't install both.
+**With [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season):** use both. Take Living Seasons 3.0.0 or newer; older ones have the deer built in. Deer then have their young from May to July and are scarce in winter, and reindeer turn up on its deep snow.
+
+**With the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod):** the deer and reindeer are already in it, so don't install both.
+
+## What is new
+
+| Java | Bedrock | |
+|---|---|---|
+| **1.1.0** | **1.2.0** | Works together with Living Seasons 3.0.0. Reindeer can also appear on deep snow. A second Java file, for Minecraft 1.21.11 |
 
 ## Install
 
-**Java Edition 26.4.1**
+**Java Edition 26.4.1 or 1.21.11**
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.4.1.
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and [the Deer Mod jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-26.4.1-v1.0.0.jar) in your `.minecraft/mods` folder.
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version.
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and [the Deer Mod jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-26.4.1-v1.1.0.jar) in your `.minecraft/mods` folder. For 1.21.11 take [this jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-1.21.11-v1.1.0.jar) and the Fabric API for 1.21.11.
 3. Start the game with the Fabric profile. On a server, install both files on the server and on every player's game.
 
-**Bedrock Edition 1.26.30 or newer** (Windows, phone, tablet; tested on 1.26.71)
+**Bedrock Edition 1.26.30 or newer** (Windows, phone, tablet; version 1.1.0 was tested on 1.26.71)
 
-1. Download and open [the .mcaddon file](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-bedrock-v1.1.0.mcaddon). Minecraft imports it.
+1. Download and open [the .mcaddon file](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-bedrock-v1.2.0.mcaddon). Minecraft imports it.
 2. Turn on **Deer Mod** under Behavior Packs in your world's settings. No experiments are needed.
 
 Animals appear naturally as you explore. For a quick look, use the spawn eggs in the Creative inventory.
@@ -54,9 +63,11 @@ Animals appear naturally as you explore. For a quick look, use the spawn eggs in
 ## Build from source
 
 - `java/`: the Fabric mod. Needs JDK 25. `./gradlew build` makes the jar, `./gradlew runClient` starts the game, `./gradlew runGameTest` runs the rule tests, and `./gradlew runClientGameTest` flies a reindeer in the real game.
+- `java-1.21.11/`: the same mod for Minecraft 1.21.11. Builds and tests the same way.
 - `bedrock/`: the generated add-on packs. Don't edit these by hand.
 - `tools/gen_assets.py`: models, textures and icons shared by both editions. Needs Python and Pillow.
 - `tools/reindeer_flight.js`: the Bedrock script for taking off and landing.
+- `tools/living_seasons.js`: the Bedrock script that finds animals a place on the snow and dry grass of Living Seasons. `node tools/test_living_seasons.mjs` tests it.
 - `tools/gen_bedrock.py`: rebuilds `bedrock/` and the `.mcaddon`.
 
 All models and textures are original. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
