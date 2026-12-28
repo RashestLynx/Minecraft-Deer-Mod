@@ -18,7 +18,7 @@ Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly. O
 | **Java** (1.0.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ deer-mod-java-26.4.1-v1.0.0.jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-26.4.1-v1.0.0.jar)** |
 | **Bedrock** (1.1.0) | Bedrock 1.26.30 or newer | **[⬇ deer-mod-bedrock-v1.1.0.mcaddon](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-bedrock-v1.1.0.mcaddon)** |
 
-Playing with [Living Seasons](https://github.com/RashestLynx/Living-Season)? The deer and reindeer are already in it, so don't install both.
+Playing with [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season)? The deer and reindeer are already in it, so don't install both.
 
 ## Install
 
