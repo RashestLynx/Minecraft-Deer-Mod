@@ -17,9 +17,9 @@ Fifteen animals for Minecraft. Deer and flying reindeer, packs of dire wolves, s
 
 | | For | Direct download |
 |---|---|---|
-| **Java** (2.0.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-26.4.1-v2.0.0.jar](https://github.com/RashestLynx/Minecraft-Living-Animals/raw/main/dist/living-animals-java-26.4.1-v2.0.0.jar)** |
-| **Java** (2.0.0) | Minecraft Java Edition 1.21.11, the version Living Seasons is for, with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-1.21.11-v2.0.0.jar](https://github.com/RashestLynx/Minecraft-Living-Animals/raw/main/dist/living-animals-java-1.21.11-v2.0.0.jar)** |
-| **Bedrock** (2.0.0) | Bedrock 1.26.30 or newer | **[⬇ living-animals-bedrock-v2.0.0.mcaddon](https://github.com/RashestLynx/Minecraft-Living-Animals/raw/main/dist/living-animals-bedrock-v2.0.0.mcaddon)** |
+| **Java** (2.0.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-26.4.1-v2.0.0.jar](dist/living-animals-java-26.4.1-v2.0.0.jar?raw=true)** |
+| **Java** (2.0.0) | Minecraft Java Edition 1.21.11, the version Living Seasons is for, with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-1.21.11-v2.0.0.jar](dist/living-animals-java-1.21.11-v2.0.0.jar?raw=true)** |
+| **Bedrock** (2.0.0) | Bedrock 1.26.30 or newer | **[⬇ living-animals-bedrock-v2.0.0.mcaddon](dist/living-animals-bedrock-v2.0.0.mcaddon?raw=true)** |
 
 **Coming from the Deer Mod:** on Java, take the old jar out of your `mods` folder and put this one in. On Bedrock, open the new file and it updates the old add-on.
 
