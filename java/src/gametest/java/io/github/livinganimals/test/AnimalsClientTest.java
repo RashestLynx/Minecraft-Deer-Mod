@@ -12,6 +12,8 @@ import io.github.livinganimals.beast.Giants;
 import io.github.livinganimals.beast.Mammoth;
 import io.github.livinganimals.beast.Ringtail;
 import io.github.livinganimals.beast.ScoutOwl;
+import io.github.livinganimals.beast.WildAnimal;
+import io.github.livinganimals.beast.WildAnimal.Kind;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -112,6 +114,40 @@ public class AnimalsClientTest implements FabricClientGameTest {
 			server.runCommand("time set 18000");
 			picture(context, "night");
 			server.runCommand("time set 6000");
+
+			server.runOnServer(s -> {
+				ServerLevel l = s.overworld();
+				clear(l);
+				look(l, 0.5, -4.5, 9);
+				put(l, WildAnimal.TYPES.get(Kind.WILD_BOAR), 3.2, 0.8, 215);
+				put(l, WildAnimal.TYPES.get(Kind.WILD_BOAR), 2, 2, 215).setBaby(true);
+				put(l, WildAnimal.TYPES.get(Kind.GIANT_BEAVER), 0.6, 0.2, 235);
+				put(l, Beasts.TERROR_BIRD, -2.2, 1.4, 160);
+				put(l, WildAnimal.TYPES.get(Kind.WOOLLY_RHINO), 8.8, 5.5, 225);
+				put(l, WildAnimal.TYPES.get(Kind.MOOSE), 4.6, 8, 215);
+				put(l, WildAnimal.TYPES.get(Kind.MOOSE), 1.6, 6.5, 215).setBaby(true);
+				put(l, WildAnimal.TYPES.get(Kind.GROUND_SLOTH), -1.5, 7.5, 200);
+				put(l, WildAnimal.TYPES.get(Kind.GROUND_SLOTH), -8.8, 6.5, 150).setAggressive(true);
+			});
+			context.waitTicks(40);
+			picture(context, "new-animals");
+
+			server.runOnServer(s -> {
+				ServerLevel l = s.overworld();
+				clear(l);
+				look(l, 0.5, -3.5, 8);
+				float turn = 90;
+				int i = 0;
+				for (Kind k : Kind.values()) put(l, WildAnimal.TYPES.get(k), 8 - i++ * 3.6, 4, turn);
+				put(l, Beasts.TERROR_BIRD, -9.5, 4, turn);
+				var pockets = player(l).getInventory();
+				i = 0;
+				for (Kind k : Kind.values()) pockets.setItem(i++, item(k.id + "_spawn_egg"));
+				pockets.setItem(i, item("terror_bird_spawn_egg"));
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("new-animals-side");
+			server.runOnServer(s -> player(s.overworld()).getInventory().clearContent());
 
 			server.runOnServer(s -> {
 				ServerLevel l = s.overworld();

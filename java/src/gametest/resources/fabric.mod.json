@@ -10,7 +10,8 @@
 			"io.github.livinganimals.test.BeastTest",
 			"io.github.livinganimals.test.TamingTest",
 			"io.github.livinganimals.test.GiantTest",
-			"io.github.livinganimals.test.SmallAnimalTest"
+			"io.github.livinganimals.test.SmallAnimalTest",
+			"io.github.livinganimals.test.WildAnimalTest"
 		],
 		"fabric-client-gametest": [
 			"io.github.livinganimals.test.FlightClientTest",

@@ -148,7 +148,7 @@ public class BeastTest {
 	public void whoLivesWhere(GameTestHelper h) {
 		AnimalConfig c = new AnimalConfig();
 		check(h, seen(h, Biomes.TAIGA, false, c).equals(Set.of(Beasts.DIRE_WOLF, Beasts.CAVE_BEAR)), "wolves and bears in the woods by day");
-		check(h, seen(h, Biomes.PLAINS, false, c).equals(Set.of(Beasts.SABERTOOTH)), "sabertooths on the plains by day");
+		check(h, seen(h, Biomes.PLAINS, false, c).equals(Set.of(Beasts.SABERTOOTH, Beasts.TERROR_BIRD)), "sabertooths and terror birds on the plains by day");
 		check(h, seen(h, Biomes.PLAINS, true, c).equals(Set.of(Beasts.SABERTOOTH, Beasts.DIRE_WOLF, Beasts.NIGHT_STALKER)), "all kinds on the plains at night");
 		check(h, seen(h, Biomes.MUSHROOM_FIELDS, true, c).isEmpty(), "nothing on mushroom islands");
 		c.dangerousAnimals = false;

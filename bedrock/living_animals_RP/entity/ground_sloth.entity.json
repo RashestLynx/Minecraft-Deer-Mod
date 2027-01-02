@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "living_animals:ground_sloth",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/la_ground_sloth"
+      },
+      "geometry": {
+        "default": "geometry.la.ground_sloth"
+      },
+      "animations": {
+        "walk": "animation.la.beast.walk",
+        "look": "animation.common.look_at_target",
+        "rear": "animation.la.sloth.rear"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look",
+          {
+            "rear": "query.has_target && !query.is_baby"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.la.beast"
+      ],
+      "spawn_egg": {
+        "texture": "la_ground_sloth_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

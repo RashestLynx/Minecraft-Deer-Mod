@@ -107,6 +107,24 @@
     },
     "la_scout_owl_spawn_egg": {
       "textures": "textures/items/la_scout_owl_spawn_egg"
+    },
+    "la_woolly_rhino_spawn_egg": {
+      "textures": "textures/items/la_woolly_rhino_spawn_egg"
+    },
+    "la_ground_sloth_spawn_egg": {
+      "textures": "textures/items/la_ground_sloth_spawn_egg"
+    },
+    "la_giant_beaver_spawn_egg": {
+      "textures": "textures/items/la_giant_beaver_spawn_egg"
+    },
+    "la_moose_spawn_egg": {
+      "textures": "textures/items/la_moose_spawn_egg"
+    },
+    "la_wild_boar_spawn_egg": {
+      "textures": "textures/items/la_wild_boar_spawn_egg"
+    },
+    "la_terror_bird_spawn_egg": {
+      "textures": "textures/items/la_terror_bird_spawn_egg"
     }
   }
 }

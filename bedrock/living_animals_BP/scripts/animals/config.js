@@ -2,7 +2,7 @@ import { system, world } from "@minecraft/server";
 
 /**
  * The settings of this world. An operator changes them with, for example, /scriptevent living_animals:giants off
- * dangerousAnimals: wolves, sabertooths, cave bears, hyenas and mammoths turn up by themselves
+ * dangerousAnimals: wolves, sabertooths, cave bears, hyenas, terror birds and mammoths turn up by themselves
  * dangerousNights: more of them after dark, and night stalkers
  * giants: one of the four giants comes with every cycle of the moon
  */

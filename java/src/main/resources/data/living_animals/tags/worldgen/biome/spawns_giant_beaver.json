@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:river",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_spruce_taiga"
+  ]
+}

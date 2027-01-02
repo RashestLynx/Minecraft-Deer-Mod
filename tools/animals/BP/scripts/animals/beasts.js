@@ -11,8 +11,8 @@ import { FOOD, RAW, smellIn } from "./smell.js";
  * big the pack is, what time it is. They do not come with the game's own monsters: every few seconds each player has a
  * small chance that some turn up out of sight, a larger one after dark.
  */
-const WOLF = "living_animals:dire_wolf", CAT = "living_animals:sabertooth", BEAR = "living_animals:cave_bear", STALKER = "living_animals:night_stalker", HYENA = "living_animals:hyena", MAMMOTH = "living_animals:mammoth";
-const KINDS = new Set([WOLF, CAT, BEAR, STALKER, HYENA]);
+const WOLF = "living_animals:dire_wolf", CAT = "living_animals:sabertooth", BEAR = "living_animals:cave_bear", STALKER = "living_animals:night_stalker", HYENA = "living_animals:hyena", MAMMOTH = "living_animals:mammoth", BIRD = "living_animals:terror_bird", MOOSE = "living_animals:moose";
+const KINDS = new Set([WOLF, CAT, BEAR, STALKER, HYENA, BIRD]);
 const FIRE = 8, PACK = 16, HOWL = 600, CREEPS = 9, HERD = 32, ANGRY = 600;
 const EVERY = 200, BY_DAY = 3, BY_NIGHT = 8, AROUND = 80, NEAR = 26, FAR = 48;
 const DAY_CHANCE = 0.05, NIGHT_CHANCE = 0.22, CAVE_CHANCE = 0.05;
@@ -28,7 +28,7 @@ const dark = () => {
 };
 export const night = () => config.dangerousNights && dark();
 /** From how far each notices people by day, who is safe from it, and whether it hunts deer. The same as in entities/. */
-const SENSES = { [WOLF]: [20, { safe: "la_fire", deer: true }], [CAT]: [24, { deer: true }], [BEAR]: [8, {}], [HYENA]: [16, { safe: "la_fire" }], [STALKER]: [28, { safe: "la_lit" }] };
+const SENSES = { [WOLF]: [20, { safe: "la_fire", deer: true }], [CAT]: [24, { deer: true }], [BEAR]: [8, {}], [HYENA]: [16, { safe: "la_fire" }], [STALKER]: [28, { safe: "la_lit" }], [BIRD]: [24, {}] };
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const cell = ({ x, y, z }) => [Math.floor(x), Math.floor(y), Math.floor(z)];
 
@@ -48,6 +48,9 @@ export function tick() {
       mark(p, "la_lit", torch || (up && W.lights(x - 5, y - 3, z - 5, x + 5, y + 4, z + 5)));
       if (t >= (foes.get(p.id) ?? 0)) foes.delete(p.id);
       mark(p, "la_foe", foes.has(p.id));
+      // A rhino charges whoever runs, and a moose whoever comes near its calf.
+      mark(p, "la_running", p.isSprinting);
+      mark(p, "la_calf", p.dimension.getEntities({ type: MOOSE, location: p.location, maxDistance: 8 }).some((m) => m.hasComponent("minecraft:is_baby")));
     }
   if (t % 40 === 0)
     for (const p of world.getAllPlayers()) {
@@ -80,7 +83,7 @@ function think(e, t) {
   const at = e.location, n = night();
   if (m.dark !== n) e.triggerEvent((m.dark = n) ? "living_animals:at_night" : "living_animals:by_day");
   const [sees, how] = SENSES[e.typeId], mad = e.getProperty("living_animals:furious");
-  const prey = preyOf(e, mad ? Math.max(sees, 24) : e.typeId === BEAR ? (n ? 12 : sees) : n ? sees * 1.6 : sees, mad ? {} : how);
+  const prey = preyOf(e, mad ? Math.max(sees, 24) : e.typeId === BEAR ? (n ? 12 : sees) : e.typeId === BIRD ? (n ? 4 : sees) : n ? sees * 1.6 : sees, mad ? {} : how);
   if (e.typeId === WOLF) {
     const pack = e.dimension.getEntities({ type: WOLF, location: at, maxDistance: PACK }).filter((w) => w.id !== e.id && !Taming.isTame(w)), size = Math.min(3, pack.length);
     if (m.pack !== size) e.triggerEvent(`living_animals:pack_${(m.pack = size)}`);
@@ -105,6 +108,9 @@ function think(e, t) {
     m.angry = !!prey;
   } else if (e.typeId === HYENA) {
     if (prey && !m.angry) e.dimension.playSound("la.beast.laugh", at, { volume: 1.5, pitch: 0.95 + Math.random() * 0.1 });
+    m.angry = !!prey;
+  } else if (e.typeId === BIRD) {
+    if (prey && !m.angry) e.dimension.playSound("mob.phantom.idle", at, { volume: 1.5, pitch: 0.8 });
     m.angry = !!prey;
   } else if (!dark() && e.hasTag("la_wild") && !e.nameTag && !W.roofOver({ x: Math.floor(at.x), y: Math.floor(at.y) + 1, z: Math.floor(at.z) })) {
     W.puff("minecraft:large_explosion", at.x, at.y + 0.6, at.z);
@@ -201,8 +207,9 @@ function look() {
     if (!at) continue;
     const kind = pick(biome(at), n);
     if (!kind) continue;
+    if (kind === BIRD && !fits(at.x, at.y, at.z, NEAR, 3)) continue;
     if (kind === MAMMOTH && (W.dim.getEntities({ type: MAMMOTH, excludeTags: ["la_tame"], location: p.location, maxDistance: AROUND }).length || !fits(at.x, at.y, at.z, NEAR, 3))) continue;
-    const many = kind === WOLF ? (first ? 2 : 2 + W.rnd(3)) : kind === HYENA ? (first ? 2 : 3 + W.rnd(2)) : kind === MAMMOTH ? 2 + W.rnd(2) : 1;
+    const many = kind === WOLF ? (first ? 2 : 2 + W.rnd(3)) : kind === HYENA ? (first ? 2 : 3 + W.rnd(2)) : kind === MAMMOTH ? 2 + W.rnd(2) : kind === BIRD && !first ? 1 + W.rnd(2) : 1;
     bring(kind, at, Math.min(many, most));
   }
 }
@@ -228,6 +235,7 @@ export function pick(id, n) {
     add(BEAR, woods || /hills|_peaks|_slopes|mountain/.test(id) ? 1 : 0);
     add(HYENA, n && /desert|savanna|mesa|badlands/.test(id) ? 5 : 0);
     add(MAMMOTH, snow && !/stony/.test(id) ? 2 : 0);
+    add(BIRD, !n && !snow && (open || /mesa|badlands/.test(id)) ? 2 : 0);
   }
   add(STALKER, n ? 3 : 0);
   return all[W.rnd(all.length)];

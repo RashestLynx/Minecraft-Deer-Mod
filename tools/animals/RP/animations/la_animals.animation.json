@@ -272,6 +272,65 @@
           ]
         }
       }
+    },
+    "animation.la.bird.walk": {
+      "loop": true,
+      "bones": {
+        "right_leg": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17 + 0) * 50 * query.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "left_leg": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17 + 180) * 50 * query.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "math.sin(query.life_time * 90) * 4",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.la.sloth.rear": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            -46,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            34,
+            0,
+            0
+          ]
+        },
+        "right_front_leg": {
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "left_front_leg": {
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        }
+      }
     }
   }
 }

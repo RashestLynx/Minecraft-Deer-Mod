@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "living_animals:item/ground_sloth_spawn_egg"
+  }
+}

@@ -71,6 +71,25 @@
           "chests": "query.property('living_animals:packed')"
         }
       ]
+    },
+    "controller.render.la.moose": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "antler*": "!query.is_baby"
+        }
+      ]
     }
   }
 }

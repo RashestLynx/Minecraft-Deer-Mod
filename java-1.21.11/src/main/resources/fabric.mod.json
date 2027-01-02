@@ -4,7 +4,7 @@
 	"provides": ["deermod"],
 	"version": "${version}",
 	"name": "Living Animals",
-	"description": "Deer, flying reindeer, dire wolves, sabertooths, bears, hyenas, mammoths, owls, ringtails and four giants.",
+	"description": "Deer, flying reindeer, dire wolves, sabertooths, bears, hyenas, mammoths, rhinos, moose, boars, beavers, ground sloths, terror birds, owls, ringtails and four giants.",
 	"authors": [],
 	"license": "MIT",
 	"icon": "assets/living_animals/icon.png",

@@ -7,7 +7,7 @@ import gen_assets as A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "bedrock"); BP, RP = os.path.join(OUT, "living_animals_BP"), os.path.join(OUT, "living_animals_RP")
-FMT = "1.26.30"; VERSION = [2, 0, 0]; ENGINE = [1, 26, 30]
+FMT = "1.26.30"; VERSION = [2, 1, 0]; ENGINE = [1, 26, 30]
 ANIMALS = os.path.join(ROOT, "tools", "animals")
 # These never change: that is how the game knows that this is the old Deer Mod, and updates it.
 UUID = dict(bp="6d0f4b0e-3c0f-4c55-9f52-0f6f0b7d1a01", bpm="a3b0d2c7-51d8-4b0b-8a0e-6f1f4f9c1a02",
@@ -253,7 +253,7 @@ def main():
     A.main()
     for d in (BP, RP): shutil.rmtree(d, ignore_errors=True)
     hdr = lambda n, u, d: {"name": n, "description": d, "uuid": u, "version": VERSION, "min_engine_version": ENGINE}
-    desc = "Deer, flying reindeer, dire wolves, sabertooths, mammoths, bears, owls and four giants."
+    desc = "Deer, flying reindeer, dire wolves, sabertooths, mammoths, bears, rhinos, moose, terror birds, owls and four giants."
     w(BP, "manifest.json", {"format_version": 2, "header": hdr("Living Animals", UUID["bp"], desc), "modules": [
         {"type": "data", "uuid": UUID["bpm"], "version": VERSION},
         {"type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": UUID["script"], "version": VERSION}],

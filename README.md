@@ -1,10 +1,11 @@
 # Living Animals
 
-Fifteen animals for Minecraft. Deer and flying reindeer, packs of dire wolves, sabertooths, mammoths you can ride, bears, hyenas, owls that keep watch, and four giants to hunt. One mod, two editions: **Java** (Fabric) and **Bedrock** (add-on).
+Twenty-one animals for Minecraft. Deer and flying reindeer, packs of dire wolves, sabertooths, mammoths you can ride, woolly rhinos, moose, terror birds, bears, hyenas, owls that keep watch, and four giants to hunt. One mod, two editions: **Java** (Fabric) and **Bedrock** (add-on).
 
 *This was the Deer Mod. The deer and reindeer are still here, and worlds made with the Deer Mod keep theirs.*
 
 ![Wolves, bears, a sabertooth, a hyena, mammoths, a night stalker, a ringtail and an owl](screenshots/animals.png)
+![A woolly rhino, moose, wild boars, a giant beaver, ground sloths and a terror bird](screenshots/new-animals.png)
 ![The four giants, next to a pig](screenshots/giants.png)
 ![Deer, a fawn, and reindeer](screenshots/lineup.png)
 ![Flying a reindeer](screenshots/flying.png)
@@ -17,15 +18,15 @@ Fifteen animals for Minecraft. Deer and flying reindeer, packs of dire wolves, s
 
 | | For | Direct download |
 |---|---|---|
-| **Java** (2.0.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-26.4.1-v2.0.0.jar](dist/living-animals-java-26.4.1-v2.0.0.jar?raw=true)** |
-| **Java** (2.0.0) | Minecraft Java Edition 1.21.11, the version Living Seasons is for, with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-1.21.11-v2.0.0.jar](dist/living-animals-java-1.21.11-v2.0.0.jar?raw=true)** |
-| **Bedrock** (2.0.0) | Bedrock 1.26.30 or newer | **[⬇ living-animals-bedrock-v2.0.0.mcaddon](dist/living-animals-bedrock-v2.0.0.mcaddon?raw=true)** |
+| **Java** (2.1.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-26.4.1-v2.1.0.jar](dist/living-animals-java-26.4.1-v2.1.0.jar?raw=true)** |
+| **Java** (2.1.0) | Minecraft Java Edition 1.21.11, the version Living Seasons is for, with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-1.21.11-v2.1.0.jar](dist/living-animals-java-1.21.11-v2.1.0.jar?raw=true)** |
+| **Bedrock** (2.1.0) | Bedrock 1.26.30 or newer | **[⬇ living-animals-bedrock-v2.1.0.mcaddon](dist/living-animals-bedrock-v2.1.0.mcaddon?raw=true)** |
 
 **Coming from the Deer Mod:** on Java, take the old jar out of your `mods` folder and put this one in. On Bedrock, open the new file and it updates the old add-on.
 
 **With [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season):** use both, with Living Seasons 3.0.0 or newer. Deer then have their young from May to July and are scarce in winter, and reindeer turn up on its deep snow.
 
-**With the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod):** these animals are already in it, so don't install both.
+**With the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod):** most of these animals are already in it, so don't install both.
 
 ## Install
 
@@ -50,9 +51,15 @@ Animals appear naturally as you explore. For a quick look, use the spawn eggs in
 | **Reindeer** | Snowy lands, alone and rare | Calm. Flies when ridden | Yes, and rides |
 | **Ringtail** | Woods | Steals food left on the ground | Breeds |
 | **Owl** | Forests, taiga | Hoots at night | Yes, keeps watch |
+| **Wild boar** | Forests, jungle, swamps, in groups | Hurt one and the others come for you | Breeds |
+| **Giant beaver** | Rivers, swamps, forests, taiga | At home in the water. Leaves gnawed sticks behind | Breeds |
+| **Moose** | Taiga, swamps, birch forests | Calm, but lets nobody near its calf | Breeds |
+| **Giant ground sloth** | Savanna, sparse and bamboo jungle | Slow and peaceful. Stands up to fight if you hurt it | Breeds |
+| **Woolly rhino** | Snowy lands and windy hills | Sees badly. Charges anyone who runs near it, so walk | Breeds |
 | **Brown bear** | Woods | Leaves you alone unless you walk right up to it | No |
 | **Dire wolf** | Woods and snow; plains at night | Hunts in packs. The leader's howl makes the pack faster. Afraid of fire | Yes, guards |
 | **Sabertooth** | Plains, savanna, snow | Creeps up, then leaps | Yes, and rides |
+| **Terror bird** | Plains, savanna and badlands by day | Runs you down in the open. Drowsy at night | No |
 | **Cave bear** | Woods, mountains and caves | Warns first. Keep your distance | No |
 | **Cave hyena** | Deserts, savanna and badlands at night | Smells the food you carry, raw meat from farthest. Afraid of fire | No |
 | **Woolly mammoth** | Snowy lands, in herds | Peaceful until you hurt one. Then the whole herd charges | Calves only, and rides |
@@ -89,6 +96,18 @@ Use an empty hand on a tame wolf, sabertooth or mammoth to have it guard a place
 
 ![Riding a mammoth](screenshots/mammoth-ride.png)
 
+## Breeding
+
+| | Feed two of them |
+|---|---|
+| **Deer** | Apples, wheat or carrots |
+| **Wild boar** | Carrots, potatoes, beetroot or brown mushrooms |
+| **Giant beaver** | Apples, carrots or lily pads |
+| **Moose** | Apples, sweet berries or wheat |
+| **Giant ground sloth** | Melon slices, sweet berries or glow berries |
+| **Woolly rhino** | Wheat or hay bales |
+| **Ringtail** | Eggs, apples, melon slices, sweet berries or glow berries |
+
 ## What you can make
 
 ![Clothes of wolf fur, bear fur and mammoth wool](screenshots/fur-clothes.png)
@@ -115,6 +134,8 @@ None of these animals hunt in Peaceful worlds.
 
 ## What is new
 
+**2.1.0:** six new animals: woolly rhino, giant ground sloth, giant beaver, moose, wild boar and terror bird.
+
 **2.0.0:** the Deer Mod is now Living Animals. Adds thirteen animals, taming, fur clothes, and the giants with their trophies.
 
 **Java 1.1.0, Bedrock 1.2.0:** works together with Living Seasons 3.0.0. Reindeer can also appear on deep snow. A second Java file, for Minecraft 1.21.11.
@@ -124,7 +145,7 @@ None of these animals hunt in Peaceful worlds.
 - `java/`: the Fabric mod. Needs JDK 25. `./gradlew build` makes the jar, `./gradlew runClient` starts the game, `./gradlew runGameTest` runs the rule tests, and `./gradlew runClientGameTest` plays it in the real game and takes the pictures.
 - `java-1.21.11/`: the same mod for Minecraft 1.21.11. Builds and tests the same way.
 - `bedrock/`: the generated add-on packs. Don't edit these by hand.
-- `tools/gen_bedrock.py`: rebuilds `bedrock/` and the `.mcaddon`. Needs Python and Pillow. `tools/gen_assets.py` has the deer and reindeer, and `tools/animals/` all the others.
+- `tools/gen_bedrock.py`: rebuilds `bedrock/` and the `.mcaddon`. Needs Python and Pillow. `tools/gen_assets.py` has the deer and reindeer, `tools/gen_wild.py` the six animals of 2.1.0, and `tools/animals/` all the others.
 - `tools/check_bedrock.py`: checks that everything the packs point at is there.
 - `node tools/test_animals.mjs` and `node tools/test_living_seasons.mjs`: test the Bedrock scripts in a pretend world.
 

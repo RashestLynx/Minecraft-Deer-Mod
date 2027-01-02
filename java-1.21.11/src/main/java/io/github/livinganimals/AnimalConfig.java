@@ -12,7 +12,7 @@ public class AnimalConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	public static AnimalConfig INSTANCE = new AnimalConfig();
 
-	/** Dire wolves, sabertooths, cave bears, hyenas and mammoths turn up by themselves. */
+	/** Dire wolves, sabertooths, cave bears, hyenas, terror birds and mammoths turn up by themselves. */
 	public boolean dangerousAnimals = true;
 	/** More of them after dark, and night stalkers. */
 	public boolean dangerousNights = true;

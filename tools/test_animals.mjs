@@ -60,6 +60,7 @@ class Entity {
   applyDamage(n, by) { this.health -= n; this.lastHit = n; fire("entityHurt", { hurtEntity: this, damageSource: by ?? {} }); if (this.health <= 0) { fire("entityDie", { deadEntity: this }); this.remove(); } return true; }
   applyImpulse(v) { this.impulse = v; } applyKnockback(v) { this.pushed = v; } setOnFire(s) { this.burns = s; } teleport(p) { this.location = { ...p }; }
   remove() { this.isValid = false; const i = all.indexOf(this); if (i >= 0) all.splice(i, 1); }
+  hasComponent(n) { return n === "minecraft:is_baby" && !!this.young; }
   getComponent(n) {
     const me = this;
     if (n === "minecraft:health") return { get currentValue() { return me.health; }, get effectiveMax() { return me.max; }, setCurrentValue: (v) => (me.health = v), resetToMaxValue: () => (me.health = me.max) };
@@ -124,10 +125,16 @@ clear(); p = person(); let n = spawn("night_stalker", 10); n.addTag("la_wild"); 
 fire("entityHitEntity", { damagingEntity: n, hitEntity: p }); ok(p.effects.darkness, "and its bite takes the sight"); time = 6000; run(20); ok(!n.isValid, "daylight ends it");
 clear(); w = spawn("dire_wolf"); w.addTag("la_wild"); difficulty = "Peaceful"; run(20); ok(!w.isValid, "peaceful worlds have no hunters");
 
+clear(); p = person(); let b = spawn("terror_bird", 20); run(20); ok(sounds.includes("mob.phantom.idle"), "a terror bird sees somebody from afar by day");
+clear(); p = person(); b = spawn("terror_bird", 20); time = 18000; run(20); ok(!sounds.includes("mob.phantom.idle") && b.events.includes("living_animals:at_night"), "at night it is drowsy"); b.applyDamage(1, { damagingEntity: p }); ok(b.getProperty("living_animals:furious"), "until somebody hurts it");
+clear(); p = person(); p.isSprinting = true; run(10); ok(p.hasTag("la_running"), "rhinos notice who runs"); p.isSprinting = false; run(10); ok(!p.hasTag("la_running"), "and not who walks");
+let calf = spawn("moose", 4); run(10); ok(!p.hasTag("la_calf"), "a grown moose lets people near"); calf.young = true; run(10); ok(p.hasTag("la_calf"), "but not near its calf"); calf.location.x = 12; run(10); ok(!p.hasTag("la_calf"), "unless they are far enough");
+
 // ---- where they come from
 const some = (b, night) => new Set(Array.from({ length: 400 }, () => Beasts.pick(b, night)));
 ok(some("minecraft:taiga", false).has("living_animals:dire_wolf") && some("minecraft:savanna", true).has("living_animals:hyena") && some("minecraft:ice_plains", false).has("living_animals:mammoth"), "each lives in its own lands");
 ok([...some("minecraft:ocean", true)].every((x) => !x) && !some("minecraft:plains", false).has("living_animals:night_stalker"), "none at sea, and no stalkers by day");
+ok(some("minecraft:plains", false).has("living_animals:terror_bird") && some("minecraft:mesa", false).has("living_animals:terror_bird") && !some("minecraft:plains", true).has("living_animals:terror_bird") && !some("minecraft:ice_plains", false).has("living_animals:terror_bird"), "terror birds hunt in the open by day");
 clear(); p = person(); rules.doMobSpawning = true; time = 18000; run(16000); let came = all.filter((e) => e.hasTag("la_wild"));
 ok(came.length >= 2 && came.length <= 11 && came.every((e) => gap(e.location, p.location) > 15), "at night some turn up, out of reach and not too many", came.map((e) => e.typeId));
 clear(); p = person(); rules.doMobSpawning = true; config.dangerousAnimals = config.dangerousNights = config.giants = false; time = 18000; run(12000); ok(!all.some((e) => e.hasTag("la_wild")), "none when they are turned off"); config.dangerousAnimals = config.dangerousNights = config.giants = true;

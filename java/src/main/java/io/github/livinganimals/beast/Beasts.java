@@ -53,6 +53,7 @@ public class Beasts {
 	public static final EntityType<NightStalker> NIGHT_STALKER = type("night_stalker", EntityType.Builder.of(NightStalker::new, MobCategory.MONSTER).sized(0.8F, 1.3F).eyeHeight(1.2F));
 	public static final EntityType<Hyena> HYENA = type("hyena", EntityType.Builder.of(Hyena::new, MobCategory.MONSTER).sized(0.9F, 1.2F).eyeHeight(1.1F));
 	public static final EntityType<Mammoth> MAMMOTH = type("mammoth", EntityType.Builder.of(Mammoth::new, MobCategory.MONSTER).sized(2.2F, 2.7F).eyeHeight(2).passengerAttachments(new Vec3(0, 2.15, -0.45)));
+	public static final EntityType<TerrorBird> TERROR_BIRD = type("terror_bird", EntityType.Builder.of(TerrorBird::new, MobCategory.MONSTER).sized(1, 2.4F).eyeHeight(2.1F));
 
 	/** The four giants. */
 	public static final Map<Giant.Kind, EntityType<Giant>> GIANTS = new EnumMap<>(Giant.Kind.class);
@@ -109,14 +110,16 @@ public class Beasts {
 		FabricDefaultAttributeRegistry.register(NIGHT_STALKER, NightStalker.attributes());
 		FabricDefaultAttributeRegistry.register(HYENA, Hyena.attributes());
 		FabricDefaultAttributeRegistry.register(MAMMOTH, Mammoth.attributes());
+		FabricDefaultAttributeRegistry.register(TERROR_BIRD, TerrorBird.attributes());
 		GIANTS.forEach((k, t) -> FabricDefaultAttributeRegistry.register(t, Giant.attributes(k)));
 		Giants.init();
 		ScoutOwl.init();
 		Ringtail.init();
 		BrownBear.init();
+		WildAnimal.init();
 		FurClothes.init();
 		List<Item> eggs = new ArrayList<>();
-		List<EntityType<? extends Beast>> all = new ArrayList<>(List.of(DIRE_WOLF, SABERTOOTH, CAVE_BEAR, NIGHT_STALKER, HYENA, MAMMOTH));
+		List<EntityType<? extends Beast>> all = new ArrayList<>(List.of(DIRE_WOLF, SABERTOOTH, CAVE_BEAR, NIGHT_STALKER, HYENA, MAMMOTH, TERROR_BIRD));
 		all.addAll(GIANTS.values());
 		for (EntityType<? extends Beast> t : all)
 			eggs.add(LivingAnimals.egg(t));
@@ -170,8 +173,8 @@ public class Beasts {
 			BlockPos at = spot(level, p, random, NEAR, FAR);
 			if (at == null) continue;
 			EntityType<? extends Beast> kind = pick(level.getBiome(at), night, config, random);
-			if (kind == null || kind == MAMMOTH && (herd > 0 || !fits(level, at, NEAR, MAMMOTH))) continue;
-			int n = kind == DIRE_WOLF ? first ? 2 : 2 + random.nextInt(3) : kind == HYENA ? first ? 2 : 3 + random.nextInt(2) : kind == MAMMOTH ? 2 + random.nextInt(2) : 1;
+			if (kind == null || kind == TERROR_BIRD && !fits(level, at, NEAR, TERROR_BIRD) || kind == MAMMOTH && (herd > 0 || !fits(level, at, NEAR, MAMMOTH))) continue;
+			int n = kind == DIRE_WOLF ? first ? 2 : 2 + random.nextInt(3) : kind == HYENA ? first ? 2 : 3 + random.nextInt(2) : kind == MAMMOTH ? 2 + random.nextInt(2) : kind == TERROR_BIRD && !first ? 1 + random.nextInt(2) : 1;
 			bring(level, kind, at, Math.min(n, most));
 		}
 	}
@@ -188,6 +191,7 @@ public class Beasts {
 			if (woods || biome.is(BiomeTags.IS_MOUNTAIN)) all.add(CAVE_BEAR);
 			if (night && (biome.is(ConventionalBiomeTags.IS_DESERT) || biome.is(BiomeTags.IS_SAVANNA) || biome.is(BiomeTags.IS_BADLANDS))) for (int i = 0; i < 5; i++) all.add(HYENA);
 			if (biome.is(ConventionalBiomeTags.IS_SNOWY) && !biome.is(BiomeTags.IS_OCEAN) && !biome.is(BiomeTags.IS_RIVER)) for (int i = 0; i < 2; i++) all.add(MAMMOTH);
+			if (!night && !snowy && (open || biome.is(BiomeTags.IS_BADLANDS))) for (int i = 0; i < 2; i++) all.add(TERROR_BIRD);
 		}
 		if (night) for (int i = 0; i < 3; i++) all.add(NIGHT_STALKER);
 		return all.isEmpty() ? null : all.get(random.nextInt(all.size()));
@@ -228,7 +232,7 @@ public class Beasts {
 	/** A giant steps over what is one block high. */
 	private static boolean fits(ServerLevel level, BlockPos at, int near, EntityType<? extends Beast> kind) {
 		boolean giant = GIANTS.containsValue(kind);
-		double half = giant ? 1.7 : kind == MAMMOTH ? 1.2 : 0.7, tall = giant ? 4.3 : kind == MAMMOTH ? 2.8 : 1.6;
+		double half = giant ? 1.7 : kind == MAMMOTH ? 1.2 : 0.7, tall = giant ? 4.3 : kind == MAMMOTH ? 2.8 : kind == TERROR_BIRD ? 2.5 : 1.6;
 		BlockState under = level.getBlockState(at.below());
 		if (!under.is(GROUND) || under.is(BlockTags.LEAVES) || !level.getFluidState(at).isEmpty() || level.getBrightness(LightLayer.BLOCK, at) > 0) return false;
 		if (level.hasNearbyAlivePlayer(at.getX(), at.getY(), at.getZ(), near * 0.9)) return false;
