@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "living_animals:block/ember_sabertooth_trophy"
+    },
+    "facing=east": {
+      "model": "living_animals:block/ember_sabertooth_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "living_animals:block/ember_sabertooth_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "living_animals:block/ember_sabertooth_trophy",
+      "y": 270
+    }
+  }
+}

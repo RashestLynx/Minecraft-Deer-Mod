@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "living_animals:bear_fur_chestplate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "living_animals:bear_pelt"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "PHP",
+      "HHH"
+    ],
+    "key": {
+      "P": {
+        "item": "living_animals:bear_pelt"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "living_animals:bear_fur_chestplate",
+      "count": 1
+    }
+  }
+}

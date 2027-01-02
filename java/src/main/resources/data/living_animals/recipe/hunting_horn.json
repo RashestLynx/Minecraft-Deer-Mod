@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "living_animals:fang",
+    "H": "minecraft:leather",
+    "F": "minecraft:string"
+  },
+  "pattern": [
+    "  G",
+    " HG",
+    "F  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_animals:hunting_horn"
+  }
+}

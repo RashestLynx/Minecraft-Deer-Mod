@@ -1,0 +1,76 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.la.beast": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.la.dire_wolf": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "collar": "query.property('living_animals:tame')"
+        }
+      ]
+    },
+    "controller.render.la.sabertooth": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "saddle": "query.property('living_animals:saddled')"
+        }
+      ]
+    },
+    "controller.render.la.mammoth": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "saddle": "query.property('living_animals:saddled')"
+        },
+        {
+          "chests": "query.property('living_animals:packed')"
+        }
+      ]
+    }
+  }
+}

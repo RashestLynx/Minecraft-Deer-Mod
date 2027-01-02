@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "living_animals:bola_3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "pattern": [
+      "S S",
+      "FFF",
+      " S "
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:cobbled_deepslate"
+      },
+      "F": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "living_animals:bola",
+      "count": 2
+    }
+  }
+}

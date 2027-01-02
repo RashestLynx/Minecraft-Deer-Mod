@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "living_animals:wolf_pelt",
+    "H": "minecraft:leather"
+  },
+  "pattern": [
+    "PHP",
+    "H H",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_animals:wolf_fur_leggings"
+  }
+}

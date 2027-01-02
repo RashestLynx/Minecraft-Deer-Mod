@@ -1,0 +1,77 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "deermod.reindeer.chime": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.4
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.5
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.6
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.7
+        },
+        {
+          "name": "sounds/block/amethyst/shimmer",
+          "volume": 0.6,
+          "pitch": 1.8
+        }
+      ]
+    },
+    "la.beast.howl": {
+      "category": "hostile",
+      "max_distance": 64,
+      "sounds": [
+        "sounds/beasts/beast_howl"
+      ]
+    },
+    "la.beast.roar": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        "sounds/beasts/beast_roar"
+      ]
+    },
+    "la.beast.whisper": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        "sounds/beasts/beast_whisper"
+      ]
+    },
+    "la.beast.laugh": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        "sounds/beasts/beast_laugh"
+      ]
+    },
+    "la.beast.trumpet": {
+      "category": "hostile",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/beasts/beast_trumpet"
+      ]
+    },
+    "la.beast.hoot": {
+      "category": "neutral",
+      "max_distance": 32,
+      "sounds": [
+        "sounds/beasts/beast_hoot"
+      ]
+    }
+  }
+}

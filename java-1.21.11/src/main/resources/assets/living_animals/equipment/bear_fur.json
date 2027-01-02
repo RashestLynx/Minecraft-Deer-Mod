@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "living_animals:bear_fur"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "living_animals:bear_fur"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "living_animals:game_meat",
+  "result": {
+    "id": "living_animals:cooked_game_meat"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "living_animals:fang",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "la_fang",
+      "minecraft:display_name": {
+        "value": "item.living_animals:fang"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -1,0 +1,885 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "living_animals:mammoth",
+      "spawn_category": "creature",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "living_animals:tame": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "living_animals:young": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "living_animals:rests": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "living_animals:saddled": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "living_animals:packed": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "living_animals:broken": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "living_animals:calf": {
+        "minecraft:health": {
+          "value": 30,
+          "max": 30
+        },
+        "minecraft:attack": {
+          "damage": 4
+        },
+        "minecraft:scale": {
+          "value": 0.5
+        },
+        "minecraft:behavior.tempt": {
+          "priority": 5,
+          "speed_multiplier": 1.1,
+          "within_radius": 10,
+          "items": [
+            "wheat",
+            "sweet_berries",
+            "apple",
+            "carrot"
+          ]
+        }
+      },
+      "living_animals:charging": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": false,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_foe"
+                  }
+                ]
+              },
+              "max_dist": 40,
+              "reevaluate_description": true
+            }
+          ]
+        }
+      },
+      "living_animals:winning": {
+        "minecraft:tameable": {
+          "probability": 0,
+          "tame_items": [
+            "barrier"
+          ],
+          "tame_event": {
+            "event": "living_animals:tamed",
+            "target": "self"
+          }
+        }
+      },
+      "living_animals:tame": {
+        "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
+        "minecraft:leashable": {},
+        "minecraft:type_family": {
+          "family": [
+            "mammoth",
+            "beast",
+            "la_tame",
+            "mob"
+          ]
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "alert_same_type": false,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_owner",
+                "subject": "other",
+                "operator": "!=",
+                "value": true
+              }
+            }
+          ]
+        },
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "wheat"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "sweet_berries"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "apple"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "carrot"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.stand"
+            }
+          ]
+        }
+      },
+      "living_animals:follows": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 5,
+          "speed_multiplier": 1.4,
+          "start_distance": 10,
+          "stop_distance": 5,
+          "can_teleport": true,
+          "max_distance": 60
+        }
+      },
+      "living_animals:waits": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 9,
+          "speed_multiplier": 0.8,
+          "interval": 100000
+        }
+      },
+      "living_animals:guards": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 9,
+          "speed_multiplier": 0.8,
+          "interval": 100000
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 3,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 14,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "la_tame"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "creeper"
+                  }
+                ]
+              },
+              "max_dist": 14
+            }
+          ]
+        }
+      },
+      "living_animals:tame_grown": {
+        "minecraft:health": {
+          "value": 120,
+          "max": 120
+        },
+        "minecraft:attack": {
+          "damage": 12
+        },
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "la_tame"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "creeper"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 2,
+          "entity_types": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "la_tame"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "creeper"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "living_animals:unsaddled": {
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "wheat"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "sweet_berries"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "apple"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "carrot"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "saddle"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.saddle"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "chest"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.attachchest"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.stand"
+            }
+          ]
+        }
+      },
+      "living_animals:saddled": {
+        "minecraft:is_saddled": {},
+        "minecraft:behavior.player_ride_tamed": {
+          "priority": 1
+        },
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "family_types": [
+            "player"
+          ],
+          "crouching_skip_interact": true,
+          "interact_text": "action.interact.ride.horse",
+          "seats": [
+            {
+              "position": [
+                0,
+                2.2,
+                -0.45
+              ]
+            }
+          ]
+        },
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "wheat"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "sweet_berries"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "apple"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "carrot"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.feed"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "chest"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "event": "living_animals:nothing",
+                "target": "self"
+              },
+              "interact_text": "action.interact.attachchest"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "shears"
+                        }
+                      ]
+                    },
+                    {
+                      "test": "rider_count",
+                      "subject": "self",
+                      "operator": "equals",
+                      "value": 0
+                    }
+                  ]
+                },
+                "event": "living_animals:unsaddle",
+                "target": "self"
+              },
+              "swing": true,
+              "hurt_item": 1,
+              "spawn_items": {
+                "table": "loot_tables/entities/saddle.json"
+              },
+              "play_sounds": "unsaddle",
+              "interact_text": "action.interact.removesaddle"
+            }
+          ]
+        }
+      },
+      "living_animals:reins": {
+        "minecraft:input_ground_controlled": {}
+      },
+      "living_animals:chest": {
+        "minecraft:inventory": {
+          "container_type": "container",
+          "inventory_size": 27,
+          "can_be_siphoned_from": false
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mammoth",
+          "beast",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 90,
+        "max": 90
+      },
+      "minecraft:attack": {
+        "damage": 12
+      },
+      "minecraft:movement": {
+        "value": 0.22
+      },
+      "minecraft:follow_range": {
+        "value": 48,
+        "max": 64
+      },
+      "minecraft:collision_box": {
+        "width": 2.2,
+        "height": 2.7
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:variable_max_auto_step": {
+        "base_value": 1.0625,
+        "jump_prevented_value": 0.5625
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/la_mammoth.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 20 : 0"
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 4,
+        "speed_multiplier": 1.7,
+        "track_target": true
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "alert_same_type": true
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.7
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 12
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "any_of": [
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "wheat"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "sweet_berries"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "apple"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "other",
+                        "domain": "hand",
+                        "value": "carrot"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "event": "living_animals:nothing",
+              "target": "self"
+            },
+            "interact_text": "action.interact.feed"
+          }
+        ]
+      }
+    },
+    "events": {
+      "living_animals:young": {
+        "add": {
+          "component_groups": [
+            "living_animals:calf"
+          ]
+        },
+        "set_property": {
+          "living_animals:young": true
+        }
+      },
+      "living_animals:charge": {
+        "add": {
+          "component_groups": [
+            "living_animals:charging"
+          ]
+        }
+      },
+      "living_animals:settle": {
+        "remove": {
+          "component_groups": [
+            "living_animals:charging"
+          ]
+        }
+      },
+      "living_animals:nothing": {},
+      "living_animals:win": {
+        "add": {
+          "component_groups": [
+            "living_animals:winning"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:charging"
+          ]
+        }
+      },
+      "living_animals:tamed": {
+        "add": {
+          "component_groups": [
+            "living_animals:tame",
+            "living_animals:follows"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:charging"
+          ]
+        },
+        "set_property": {
+          "living_animals:tame": true
+        }
+      },
+      "living_animals:tame_young": {},
+      "living_animals:tame_grown": {
+        "add": {
+          "component_groups": [
+            "living_animals:tame_grown",
+            "living_animals:unsaddled"
+          ]
+        }
+      },
+      "living_animals:grown": {
+        "remove": {
+          "component_groups": [
+            "living_animals:calf"
+          ]
+        },
+        "set_property": {
+          "living_animals:young": false
+        }
+      },
+      "living_animals:guard": {
+        "add": {
+          "component_groups": [
+            "living_animals:guards"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:follows",
+            "living_animals:waits"
+          ]
+        }
+      },
+      "living_animals:wait": {
+        "add": {
+          "component_groups": [
+            "living_animals:waits"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:follows",
+            "living_animals:guards"
+          ]
+        }
+      },
+      "living_animals:follow": {
+        "add": {
+          "component_groups": [
+            "living_animals:follows"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:guards",
+            "living_animals:waits"
+          ]
+        },
+        "set_property": {
+          "living_animals:rests": false
+        }
+      },
+      "living_animals:lie": {
+        "set_property": {
+          "living_animals:rests": true
+        }
+      },
+      "living_animals:rise": {
+        "set_property": {
+          "living_animals:rests": false
+        }
+      },
+      "living_animals:saddle": {
+        "add": {
+          "component_groups": [
+            "living_animals:saddled"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:unsaddled"
+          ]
+        },
+        "set_property": {
+          "living_animals:saddled": true
+        }
+      },
+      "living_animals:unsaddle": {
+        "add": {
+          "component_groups": [
+            "living_animals:unsaddled"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:saddled"
+          ]
+        },
+        "set_property": {
+          "living_animals:saddled": false
+        }
+      },
+      "living_animals:break_in": {
+        "add": {
+          "component_groups": [
+            "living_animals:reins"
+          ]
+        },
+        "set_property": {
+          "living_animals:broken": true
+        }
+      },
+      "living_animals:pack": {
+        "add": {
+          "component_groups": [
+            "living_animals:chest"
+          ]
+        },
+        "set_property": {
+          "living_animals:packed": true
+        }
+      }
+    }
+  }
+}

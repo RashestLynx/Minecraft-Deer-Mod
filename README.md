@@ -1,74 +1,132 @@
-# Minecraft Deer Mod
+# Living Animals
 
-Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly. One mod, two editions: **Java** (Fabric) and **Bedrock** (add-on).
+Fifteen animals for Minecraft. Deer and flying reindeer, packs of dire wolves, sabertooths, mammoths you can ride, bears, hyenas, owls that keep watch, and four giants to hunt. One mod, two editions: **Java** (Fabric) and **Bedrock** (add-on).
 
-[![Watch the Deer Mod video](https://i.ytimg.com/vi/78KXSYT-q6Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=78KXSYT-q6Y)
+*This was the Deer Mod. The deer and reindeer are still here, and worlds made with the Deer Mod keep theirs.*
 
-**[Watch the video on YouTube](https://www.youtube.com/watch?v=78KXSYT-q6Y)** (0:58) · [Short](https://www.youtube.com/shorts/FIrRqvJJDuo) (0:39)
-
+![Wolves, bears, a sabertooth, a hyena, mammoths, a night stalker, a ringtail and an owl](screenshots/animals.png)
+![The four giants, next to a pig](screenshots/giants.png)
 ![Deer, a fawn, and reindeer](screenshots/lineup.png)
 ![Flying a reindeer](screenshots/flying.png)
 
 *Screenshots are from the Java version.*
 
+**The deer and reindeer on video:** [YouTube](https://www.youtube.com/watch?v=78KXSYT-q6Y) (0:58) · [Short](https://www.youtube.com/shorts/FIrRqvJJDuo) (0:39)
+
 ## Download
 
 | | For | Direct download |
 |---|---|---|
-| **Java** (1.1.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ deer-mod-java-26.4.1-v1.1.0.jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-26.4.1-v1.1.0.jar)** |
-| **Java** (1.1.0) | Minecraft Java Edition 1.21.11, the version Living Seasons is for, with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ deer-mod-java-1.21.11-v1.1.0.jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-1.21.11-v1.1.0.jar)** |
-| **Bedrock** (1.2.0) | Bedrock 1.26.30 or newer | **[⬇ deer-mod-bedrock-v1.2.0.mcaddon](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-bedrock-v1.2.0.mcaddon)** |
+| **Java** (2.0.0) | Minecraft Java Edition 26.4.1 with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-26.4.1-v2.0.0.jar](https://github.com/RashestLynx/Minecraft-Living-Animals/raw/main/dist/living-animals-java-26.4.1-v2.0.0.jar)** |
+| **Java** (2.0.0) | Minecraft Java Edition 1.21.11, the version Living Seasons is for, with [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) | **[⬇ living-animals-java-1.21.11-v2.0.0.jar](https://github.com/RashestLynx/Minecraft-Living-Animals/raw/main/dist/living-animals-java-1.21.11-v2.0.0.jar)** |
+| **Bedrock** (2.0.0) | Bedrock 1.26.30 or newer | **[⬇ living-animals-bedrock-v2.0.0.mcaddon](https://github.com/RashestLynx/Minecraft-Living-Animals/raw/main/dist/living-animals-bedrock-v2.0.0.mcaddon)** |
 
-**With [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season):** use both. Take Living Seasons 3.0.0 or newer; older ones have the deer built in. Deer then have their young from May to July and are scarce in winter, and reindeer turn up on its deep snow.
+**Coming from the Deer Mod:** on Java, take the old jar out of your `mods` folder and put this one in. On Bedrock, open the new file and it updates the old add-on.
 
-**With the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod):** the deer and reindeer are already in it, so don't install both.
+**With [Living Seasons](https://github.com/RashestLynx/Minecraft-Living-Season):** use both, with Living Seasons 3.0.0 or newer. Deer then have their young from May to July and are scarce in winter, and reindeer turn up on its deep snow.
 
-## What is new
-
-| Java | Bedrock | |
-|---|---|---|
-| **1.1.0** | **1.2.0** | Works together with Living Seasons 3.0.0. Reindeer can also appear on deep snow. A second Java file, for Minecraft 1.21.11 |
+**With the [Stone Age Mod](https://github.com/RashestLynx/Stone-Age-Mod):** these animals are already in it, so don't install both.
 
 ## Install
 
 **Java Edition 26.4.1 or 1.21.11**
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version.
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and [the Deer Mod jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-26.4.1-v1.1.0.jar) in your `.minecraft/mods` folder. For 1.21.11 take [this jar](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-java-1.21.11-v1.1.0.jar) and the Fabric API for 1.21.11.
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and the Living Animals jar for the same version in your `.minecraft/mods` folder.
 3. Start the game with the Fabric profile. On a server, install both files on the server and on every player's game.
 
-**Bedrock Edition 1.26.30 or newer** (Windows, phone, tablet; version 1.1.0 was tested on 1.26.71)
+**Bedrock Edition 1.26.30 or newer** (Windows, phone, tablet)
 
-1. Download and open [the .mcaddon file](https://github.com/RashestLynx/Minecraft-Deer-Mod/raw/main/dist/deer-mod-bedrock-v1.2.0.mcaddon). Minecraft imports it.
-2. Turn on **Deer Mod** under Behavior Packs in your world's settings. No experiments are needed.
+1. Download and open the `.mcaddon` file. Minecraft imports it.
+2. Turn on **Living Animals** under Behavior Packs in your world's settings. No experiments are needed.
 
 Animals appear naturally as you explore. For a quick look, use the spawn eggs in the Creative inventory.
 
-## How to play
+## The animals
 
-| | Deer | Reindeer |
-|---|---|---|
-| **Found in** | Forests, taiga, plains | Snowy biomes, alone and rare |
-| **Behavior** | Runs from players and wolves. Sneak to get close | Calm |
-| **Eats** | Apple, wheat, carrot | Golden carrot, glow lichen, sweet berries |
-| **Drops** | 1-3 venison, 0-2 leather | 2-3 venison, 0-2 leather, its saddle |
+| | Lives in | What it does | Can be yours |
+|---|---|---|---|
+| **Deer** | Forests, taiga, plains | Runs from players, wolves and hunters. Sneak to get close | Breeds |
+| **Reindeer** | Snowy lands, alone and rare | Calm. Flies when ridden | Yes, and rides |
+| **Ringtail** | Woods | Steals food left on the ground | Breeds |
+| **Owl** | Forests, taiga | Hoots at night | Yes, keeps watch |
+| **Brown bear** | Woods | Leaves you alone unless you walk right up to it | No |
+| **Dire wolf** | Woods and snow; plains at night | Hunts in packs. The leader's howl makes the pack faster. Afraid of fire | Yes, guards |
+| **Sabertooth** | Plains, savanna, snow | Creeps up, then leaps | Yes, and rides |
+| **Cave bear** | Woods, mountains and caves | Warns first. Keep your distance | No |
+| **Cave hyena** | Deserts, savanna and badlands at night | Smells the food you carry, raw meat from farthest. Afraid of fire | No |
+| **Woolly mammoth** | Snowy lands, in herds | Peaceful until you hurt one. Then the whole herd charges | Calves only, and rides |
+| **Night stalker** | Anywhere at night | Afraid of light. Its bite takes your sight, and daylight ends it | No |
 
-- **Venison:** cook it in a furnace, smoker or campfire. It is as filling as steak. An animal that dies on fire drops it already cooked.
-- **Taming:** feed a reindeer its favorite food. Each try has a 1 in 3 chance.
-- **Saddling:** use a saddle on a tame reindeer. Shears take it off.
-- **Flying:** hold jump to take off and climb. Forward flies where you look. Look down and fly to the ground to land; on the ground it rides like a horse.
-- **Snow and chimes:** a flying reindeer sheds snowflakes and chimes softly.
-- **Falling off:** dismounting in mid-air gives you slow falling, and reindeer never take fall damage.
+A torch in your hand or a campfire nearby keeps dire wolves, hyenas and night stalkers away, until you hurt them.
+
+### The four giants
+
+Each giant has one cycle of the moon, eight days, and then it is the next one's turn: **Storm Wolf**, **Ember Sabertooth**, **Elder Bear**, **Frost Mammoth**. It may find you, or you can call it with a **hunting horn** under the open sky. Each winds up before its big blow, so watch for it. Jump to dodge the Elder Bear and the Frost Mammoth. Once one has fallen, no other comes until the next moon.
+
+Each leaves a **trophy**. Hang it up and touch it for its power; touch it again to switch it off. You can have one power at a time.
+
+| Trophy | Power |
+|---|---|
+| Storm Wolf | You run faster |
+| Ember Sabertooth | Fire does not hurt you |
+| Elder Bear | You hit harder |
+| Frost Mammoth | Blows hurt you less |
+
+![The trophies on a wall](screenshots/trophies.png)
+
+## Taming
+
+![Tame wolves, a sabertooth and a mammoth](screenshots/taming.png)
+
+- **Dire wolf:** lure it away from its pack, tangle it with a **bola**, and feed it raw meat. It takes five meals, and it is only hungry now and then. Pups need no bola.
+- **Sabertooth:** the same, with seven meals. Put a saddle on it to ride; jump makes it leap.
+- **Mammoth:** only a calf, away from its herd, with wheat, apples, carrots or sweet berries. Six meals. Grown up it carries a saddle and a chest. It throws you off a few times first; then jump swings its tusks.
+- **Owl:** feed it raw meat. Each try has a 1 in 5 chance. It marks every enemy near you and tells you where it is.
+- **Reindeer:** feed it golden carrots, glow lichen or sweet berries. Each try has a 1 in 3 chance. Saddle it and hold jump to take off. Forward flies where you look. Look down to land.
+
+Use an empty hand on a tame wolf, sabertooth or mammoth to have it guard a place or follow you. Hurt one before it is tame and it forgets you.
+
+![Riding a mammoth](screenshots/mammoth-ride.png)
+
+## What you can make
+
+![Clothes of wolf fur, bear fur and mammoth wool](screenshots/fur-clothes.png)
+
+| | Made of |
+|---|---|
+| **Bola** (2) | 3 stones and 3 string: a stone in each top corner, string across the middle, a stone at the bottom |
+| **Fang dagger** | Fang, string, stick |
+| **Tusk club** | Tusk, string, stick |
+| **Hunting horn** | 2 fangs, leather, string |
+| **Wolf fur, bear fur and mammoth wool clothes** | Their fur and leather |
+| **Cooked venison and game meat** | Cook the raw meat in a furnace, smoker or campfire |
+
+The recipe book shows each one once you have what it starts with.
+
+## Settings
+
+Three things can be turned off: **animals** (the ones that hunt you, and mammoths), **nights** (more of them after dark, and night stalkers) and **giants**.
+
+- **Java:** set `dangerousAnimals`, `dangerousNights` or `giants` to `false` in `config/living_animals.json`.
+- **Bedrock:** as an operator, type `/scriptevent living_animals:animals off`, `/scriptevent living_animals:nights off` or `/scriptevent living_animals:giants off`. Use `on` to bring them back.
+
+None of these animals hunt in Peaceful worlds.
+
+## What is new
+
+**2.0.0:** the Deer Mod is now Living Animals. Adds thirteen animals, taming, fur clothes, and the giants with their trophies.
+
+**Java 1.1.0, Bedrock 1.2.0:** works together with Living Seasons 3.0.0. Reindeer can also appear on deep snow. A second Java file, for Minecraft 1.21.11.
 
 ## Build from source
 
-- `java/`: the Fabric mod. Needs JDK 25. `./gradlew build` makes the jar, `./gradlew runClient` starts the game, `./gradlew runGameTest` runs the rule tests, and `./gradlew runClientGameTest` flies a reindeer in the real game.
+- `java/`: the Fabric mod. Needs JDK 25. `./gradlew build` makes the jar, `./gradlew runClient` starts the game, `./gradlew runGameTest` runs the rule tests, and `./gradlew runClientGameTest` plays it in the real game and takes the pictures.
 - `java-1.21.11/`: the same mod for Minecraft 1.21.11. Builds and tests the same way.
 - `bedrock/`: the generated add-on packs. Don't edit these by hand.
-- `tools/gen_assets.py`: models, textures and icons shared by both editions. Needs Python and Pillow.
-- `tools/reindeer_flight.js`: the Bedrock script for taking off and landing.
-- `tools/living_seasons.js`: the Bedrock script that finds animals a place on the snow and dry grass of Living Seasons. `node tools/test_living_seasons.mjs` tests it.
-- `tools/gen_bedrock.py`: rebuilds `bedrock/` and the `.mcaddon`.
+- `tools/gen_bedrock.py`: rebuilds `bedrock/` and the `.mcaddon`. Needs Python and Pillow. `tools/gen_assets.py` has the deer and reindeer, and `tools/animals/` all the others.
+- `tools/check_bedrock.py`: checks that everything the packs point at is there.
+- `node tools/test_animals.mjs` and `node tools/test_living_seasons.mjs`: test the Bedrock scripts in a pretend world.
 
 All models and textures are original. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
 

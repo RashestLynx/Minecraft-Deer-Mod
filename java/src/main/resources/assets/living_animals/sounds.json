@@ -1,0 +1,38 @@
+{
+  "beast.howl": {
+    "subtitle": "subtitles.living_animals.howl",
+    "sounds": [
+      "living_animals:beast_howl"
+    ]
+  },
+  "beast.roar": {
+    "subtitle": "subtitles.living_animals.roar",
+    "sounds": [
+      "living_animals:beast_roar"
+    ]
+  },
+  "beast.whisper": {
+    "subtitle": "subtitles.living_animals.whisper",
+    "sounds": [
+      "living_animals:beast_whisper"
+    ]
+  },
+  "beast.laugh": {
+    "subtitle": "subtitles.living_animals.laugh",
+    "sounds": [
+      "living_animals:beast_laugh"
+    ]
+  },
+  "beast.trumpet": {
+    "subtitle": "subtitles.living_animals.trumpet",
+    "sounds": [
+      "living_animals:beast_trumpet"
+    ]
+  },
+  "beast.hoot": {
+    "subtitle": "subtitles.living_animals.hoot",
+    "sounds": [
+      "living_animals:beast_hoot"
+    ]
+  }
+}

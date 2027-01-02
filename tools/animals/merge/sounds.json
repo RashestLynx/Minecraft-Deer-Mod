@@ -1,0 +1,222 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "living_animals:dire_wolf": {
+        "volume": 1,
+        "pitch": [
+          0.6,
+          0.7
+        ],
+        "events": {
+          "ambient": "mob.wolf.growl",
+          "hurt": "mob.wolf.hurt",
+          "death": "mob.wolf.death",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:sabertooth": {
+        "volume": 1,
+        "pitch": [
+          0.45,
+          0.55
+        ],
+        "events": {
+          "hurt": "mob.cat.hit",
+          "death": "mob.cat.hit",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:cave_bear": {
+        "volume": 1,
+        "pitch": [
+          0.7,
+          0.8
+        ],
+        "events": {
+          "ambient": "mob.polarbear.idle",
+          "hurt": "mob.polarbear.hurt",
+          "death": "mob.polarbear.death",
+          "step": {
+            "sound": "mob.polarbear.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:night_stalker": {
+        "volume": 1,
+        "pitch": [
+          0.5,
+          0.65
+        ],
+        "events": {
+          "ambient": "la.beast.whisper",
+          "hurt": "mob.phantom.hurt",
+          "death": "mob.phantom.death",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:hyena": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.05
+        ],
+        "events": {
+          "ambient": "la.beast.laugh",
+          "hurt": "mob.wolf.hurt",
+          "death": "mob.wolf.death",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:mammoth": {
+        "volume": 1,
+        "pitch": [
+          0.7,
+          0.8
+        ],
+        "events": {
+          "ambient": "mob.ravager.ambient",
+          "hurt": "mob.ravager.hurt",
+          "death": "la.beast.trumpet",
+          "step": {
+            "sound": "mob.ravager.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:storm_wolf": {
+        "volume": 1,
+        "pitch": [
+          0.4,
+          0.45
+        ],
+        "events": {
+          "ambient": "mob.wolf.growl",
+          "hurt": "mob.wolf.hurt",
+          "death": "la.beast.howl",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:ember_sabertooth": {
+        "volume": 1,
+        "pitch": [
+          0.4,
+          0.5
+        ],
+        "events": {
+          "ambient": "la.beast.roar",
+          "hurt": "mob.cat.hit",
+          "death": "la.beast.roar",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:elder_bear": {
+        "volume": 1,
+        "pitch": [
+          0.5,
+          0.55
+        ],
+        "events": {
+          "ambient": "mob.polarbear.idle",
+          "hurt": "mob.polarbear.hurt",
+          "death": "mob.polarbear.death",
+          "step": {
+            "sound": "mob.polarbear.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:frost_mammoth": {
+        "volume": 1,
+        "pitch": [
+          0.5,
+          0.6
+        ],
+        "events": {
+          "ambient": "mob.ravager.ambient",
+          "hurt": "mob.ravager.hurt",
+          "death": "la.beast.trumpet",
+          "step": {
+            "sound": "mob.ravager.step",
+            "volume": 0.15,
+            "pitch": 1
+          }
+        }
+      },
+      "living_animals:ringtail": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "mob.fox.sniff",
+          "hurt": "mob.fox.hurt",
+          "death": "mob.fox.death",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.15
+          }
+        }
+      },
+      "living_animals:brown_bear": {
+        "volume": 1,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "mob.polarbear.idle",
+          "hurt": "mob.polarbear.hurt",
+          "death": "mob.polarbear.death",
+          "step": {
+            "sound": "step.grass",
+            "volume": 0.15
+          }
+        }
+      },
+      "living_animals:scout_owl": {
+        "volume": 0.8,
+        "pitch": [
+          0.95,
+          1.05
+        ],
+        "events": {
+          "ambient": {
+            "sound": "la.beast.hoot",
+            "volume": 0.5
+          },
+          "hurt": "mob.parrot.hurt",
+          "death": "mob.parrot.death"
+        }
+      }
+    }
+  }
+}

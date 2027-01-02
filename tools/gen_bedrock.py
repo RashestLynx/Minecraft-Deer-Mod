@@ -6,8 +6,10 @@ import json, math, os, shutil, zipfile
 import gen_assets as A
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-OUT = os.path.join(ROOT, "bedrock"); BP, RP = os.path.join(OUT, "deer_BP"), os.path.join(OUT, "deer_RP")
-FMT = "1.26.30"; VERSION = [1, 2, 0]; ENGINE = [1, 26, 30]
+OUT = os.path.join(ROOT, "bedrock"); BP, RP = os.path.join(OUT, "living_animals_BP"), os.path.join(OUT, "living_animals_RP")
+FMT = "1.26.30"; VERSION = [2, 0, 0]; ENGINE = [1, 26, 30]
+ANIMALS = os.path.join(ROOT, "tools", "animals")
+# These never change: that is how the game knows that this is the old Deer Mod, and updates it.
 UUID = dict(bp="6d0f4b0e-3c0f-4c55-9f52-0f6f0b7d1a01", bpm="a3b0d2c7-51d8-4b0b-8a0e-6f1f4f9c1a02",
             rp="c1e2a9d4-7f36-4e0b-b7a5-2d8c5e3b1a03", rpm="f7a4c6b8-0e92-4d3a-9c61-8b7e2d5f1a04",
             script="2b9d5e13-84c7-4f6a-a1d2-7c3e9f0b1a05")
@@ -63,7 +65,7 @@ def deer():
         "minecraft:behavior.tempt": {"priority": 3, "speed_multiplier": 1.1, "within_radius": 10, "items": DEER_FOOD},
         "minecraft:behavior.avoid_mob_type": {"priority": 4, "max_dist": 12, "max_flee": 18, "sprint_distance": 8, "entity_types": [
             avoid([sneaking(False)], 12), avoid([sneaking(True), close], 4),
-            {"filters": family("wolf"), "max_dist": 10, "walk_speed_multiplier": 1.5, "sprint_speed_multiplier": 1.9}]},
+            {"filters": {"any_of": [family("wolf"), {"all_of": [family("beast"), {"test": "has_tag", "subject": "other", "operator": "!=", "value": "la_tame"}]}]}, "max_dist": 10, "walk_speed_multiplier": 1.5, "sprint_speed_multiplier": 1.9}]},
         "minecraft:behavior.random_stroll": {"priority": 6, "speed_multiplier": 0.8},
     })
     return {"format_version": FMT, "minecraft:entity": {
@@ -230,17 +232,34 @@ def snowflake():
 
 def swing(k, phase): return f"math.cos(query.modified_distance_moved * 38.17 + {phase}) * {k} * query.modified_move_speed"
 
+def add_animals():
+    """Puts tools/animals into the packs: whole files as they are, and the rest into the files that a pack has only one of."""
+    for side, base in (("BP", BP), ("RP", RP)): shutil.copytree(os.path.join(ANIMALS, side), base, dirs_exist_ok=True)
+    def mix(a, b):
+        for k, v in b.items():
+            if isinstance(v, dict) and isinstance(a.get(k), dict): mix(a[k], v)
+            else: a.setdefault(k, v)
+        return a
+    def read(p):
+        if not os.path.exists(p): return None
+        with open(p, encoding="utf8") as fh: return fh.read()
+    top = os.path.join(ANIMALS, "merge")
+    for dp, _, fs in os.walk(top):
+        for fn in fs:
+            path = os.path.relpath(os.path.join(dp, fn), top); new, old = read(os.path.join(top, path)), read(os.path.join(RP, path))
+            w(RP, path, (old or "") + new if fn.endswith(".lang") else mix(json.loads(old or "{}"), json.loads(new)))
+
 def main():
     A.main()
     for d in (BP, RP): shutil.rmtree(d, ignore_errors=True)
     hdr = lambda n, u, d: {"name": n, "description": d, "uuid": u, "version": VERSION, "min_engine_version": ENGINE}
-    desc = "Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly."
-    w(BP, "manifest.json", {"format_version": 2, "header": hdr("Deer Mod", UUID["bp"], desc), "modules": [
+    desc = "Deer, flying reindeer, dire wolves, sabertooths, mammoths, bears, owls and four giants."
+    w(BP, "manifest.json", {"format_version": 2, "header": hdr("Living Animals", UUID["bp"], desc), "modules": [
         {"type": "data", "uuid": UUID["bpm"], "version": VERSION},
         {"type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": UUID["script"], "version": VERSION}],
         "dependencies": [{"uuid": UUID["rp"], "version": VERSION}, {"module_name": "@minecraft/server", "version": "2.8.0"}]})
     os.makedirs(f"{BP}/scripts", exist_ok=True); [shutil.copy(os.path.join(ROOT, "tools", f), f"{BP}/scripts/") for f in ("main.js", "reindeer_flight.js", "living_seasons.js")]
-    w(RP, "manifest.json", {"format_version": 2, "header": hdr("Deer Mod Resources", UUID["rp"], desc), "modules": [{"type": "resources", "uuid": UUID["rpm"], "version": VERSION}]})
+    w(RP, "manifest.json", {"format_version": 2, "header": hdr("Living Animals Resources", UUID["rp"], desc), "modules": [{"type": "resources", "uuid": UUID["rpm"], "version": VERSION}]})
     w(BP, "entities/deer.json", deer()); w(BP, "entities/reindeer.json", reindeer())
     w(BP, "spawn_rules/deer.json", spawn("deer", 8, 2, 4, {"all_of": [tag("animal"), tag("frozen", False), tag("cold", False), {"any_of": [tag("forest"), tag("taiga"), tag("plains")]}]}))
     w(BP, "spawn_rules/reindeer.json", spawn("reindeer", 1, 1, 1, {"any_of": [tag("ice_plains"), tag("grove"), tag("snowy_slopes"), {"all_of": [tag("cold"), tag("taiga")]}]}))
@@ -280,13 +299,13 @@ def main():
     w(RP, "texts/en_US.lang", "\n".join(["entity.deermod:deer.name=Deer", "entity.deermod:reindeer.name=Reindeer", "item.spawn_egg.entity.deermod:deer.name=Deer Spawn Egg",
         "item.spawn_egg.entity.deermod:reindeer.name=Reindeer Spawn Egg", "item.deermod:venison=Raw Venison", "item.deermod:cooked_venison=Cooked Venison", "action.hint.exit.deermod:reindeer=Sneak to dismount"]) + "\n")
     w(RP, "texts/languages.json", ["en_US"])
-    src = os.path.join(A.RES, "textures")
     def cp(a, b): os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copy(a, b)
-    for i in icons: cp(f"{src}/item/{i}.png", f"{RP}/textures/items/deermod/{i}.png")
-    for d, t in (("deer", "deer"), ("deer", "fawn"), ("reindeer", "reindeer"), ("reindeer", "calf")): cp(f"{src}/entity/{d}/{t}.png", f"{RP}/textures/entity/deermod/{t}.png")
-    for d in (BP, RP): cp(os.path.join(A.RES, "icon.png"), f"{d}/pack_icon.png")
+    for i in icons: cp(A.res(f"textures/item/{i}.png"), f"{RP}/textures/items/deermod/{i}.png")
+    for d, t in (("deer", "deer"), ("deer", "fawn"), ("reindeer", "reindeer"), ("reindeer", "calf")): cp(A.res(f"textures/entity/{d}/{t}.png"), f"{RP}/textures/entity/deermod/{t}.png")
+    for d in (BP, RP): cp(A.res("icon.png"), f"{d}/pack_icon.png")
+    add_animals()
     os.makedirs(f"{ROOT}/dist", exist_ok=True)
-    with zipfile.ZipFile(f"{ROOT}/dist/deer-mod-bedrock-v{'.'.join(map(str, VERSION))}.mcaddon", "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(f"{ROOT}/dist/living-animals-bedrock-v{'.'.join(map(str, VERSION))}.mcaddon", "w", zipfile.ZIP_DEFLATED) as z:
         for d in (BP, RP):
             for dp, _, fs in sorted(os.walk(d)):
                 for fn in sorted(fs): p = os.path.join(dp, fn); z.write(p, os.path.relpath(p, OUT))

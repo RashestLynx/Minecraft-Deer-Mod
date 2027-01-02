@@ -1,0 +1,47 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:podzol",
+    "minecraft:mycelium",
+    "minecraft:mud",
+    "minecraft:muddy_mangrove_roots",
+    "minecraft:moss_block",
+    "minecraft:pale_moss_block",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:sand",
+    "#minecraft:ice",
+    "#minecraft:terracotta",
+    "#minecraft:leaves",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:calcite",
+    "minecraft:snow_block",
+    "minecraft:powder_snow",
+    "minecraft:sandstone",
+    "minecraft:dripstone_block",
+    "minecraft:farmland",
+    "minecraft:dirt_path",
+    "minecraft:magma_block",
+    {
+      "id": "living_seasons:dry_grass",
+      "required": false
+    },
+    {
+      "id": "living_seasons:frozen_ground",
+      "required": false
+    },
+    {
+      "id": "living_seasons:burned_ground",
+      "required": false
+    },
+    {
+      "id": "living_seasons:dune_sand",
+      "required": false
+    },
+    {
+      "id": "living_seasons:glacier",
+      "required": false
+    }
+  ]
+}

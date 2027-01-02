@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "living_animals:mammoth_wool_chestplate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "living_animals:mammoth_wool"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "PHP",
+      "HHH"
+    ],
+    "key": {
+      "P": {
+        "item": "living_animals:mammoth_wool"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "living_animals:mammoth_wool_chestplate",
+      "count": 1
+    }
+  }
+}

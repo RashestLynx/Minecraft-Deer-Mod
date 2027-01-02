@@ -1,0 +1,126 @@
+{
+  "resource_pack_name": "deermod",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "deermod_venison": {
+      "textures": "textures/items/deermod/venison"
+    },
+    "deermod_cooked_venison": {
+      "textures": "textures/items/deermod/cooked_venison"
+    },
+    "deermod_deer_spawn_egg": {
+      "textures": "textures/items/deermod/deer_spawn_egg"
+    },
+    "deermod_reindeer_spawn_egg": {
+      "textures": "textures/items/deermod/reindeer_spawn_egg"
+    },
+    "la_fang": {
+      "textures": "textures/items/la_fang"
+    },
+    "la_fang_dagger": {
+      "textures": "textures/items/la_fang_dagger"
+    },
+    "la_game_meat": {
+      "textures": "textures/items/la_game_meat"
+    },
+    "la_cooked_game_meat": {
+      "textures": "textures/items/la_cooked_game_meat"
+    },
+    "la_dire_wolf_spawn_egg": {
+      "textures": "textures/items/la_dire_wolf_spawn_egg"
+    },
+    "la_sabertooth_spawn_egg": {
+      "textures": "textures/items/la_sabertooth_spawn_egg"
+    },
+    "la_cave_bear_spawn_egg": {
+      "textures": "textures/items/la_cave_bear_spawn_egg"
+    },
+    "la_night_stalker_spawn_egg": {
+      "textures": "textures/items/la_night_stalker_spawn_egg"
+    },
+    "la_tusk": {
+      "textures": "textures/items/la_tusk"
+    },
+    "la_tusk_club": {
+      "textures": "textures/items/la_tusk_club"
+    },
+    "la_hyena_spawn_egg": {
+      "textures": "textures/items/la_hyena_spawn_egg"
+    },
+    "la_mammoth_spawn_egg": {
+      "textures": "textures/items/la_mammoth_spawn_egg"
+    },
+    "la_bola": {
+      "textures": "textures/items/la_bola"
+    },
+    "la_wolf_pelt": {
+      "textures": "textures/items/la_wolf_pelt"
+    },
+    "la_bear_pelt": {
+      "textures": "textures/items/la_bear_pelt"
+    },
+    "la_mammoth_wool": {
+      "textures": "textures/items/la_mammoth_wool"
+    },
+    "la_wolf_fur_helmet": {
+      "textures": "textures/items/la_wolf_fur_helmet"
+    },
+    "la_wolf_fur_chestplate": {
+      "textures": "textures/items/la_wolf_fur_chestplate"
+    },
+    "la_wolf_fur_leggings": {
+      "textures": "textures/items/la_wolf_fur_leggings"
+    },
+    "la_wolf_fur_boots": {
+      "textures": "textures/items/la_wolf_fur_boots"
+    },
+    "la_bear_fur_helmet": {
+      "textures": "textures/items/la_bear_fur_helmet"
+    },
+    "la_bear_fur_chestplate": {
+      "textures": "textures/items/la_bear_fur_chestplate"
+    },
+    "la_bear_fur_leggings": {
+      "textures": "textures/items/la_bear_fur_leggings"
+    },
+    "la_bear_fur_boots": {
+      "textures": "textures/items/la_bear_fur_boots"
+    },
+    "la_mammoth_wool_helmet": {
+      "textures": "textures/items/la_mammoth_wool_helmet"
+    },
+    "la_mammoth_wool_chestplate": {
+      "textures": "textures/items/la_mammoth_wool_chestplate"
+    },
+    "la_mammoth_wool_leggings": {
+      "textures": "textures/items/la_mammoth_wool_leggings"
+    },
+    "la_mammoth_wool_boots": {
+      "textures": "textures/items/la_mammoth_wool_boots"
+    },
+    "la_hunting_horn": {
+      "textures": "textures/items/la_hunting_horn"
+    },
+    "la_storm_wolf_spawn_egg": {
+      "textures": "textures/items/la_storm_wolf_spawn_egg"
+    },
+    "la_ember_sabertooth_spawn_egg": {
+      "textures": "textures/items/la_ember_sabertooth_spawn_egg"
+    },
+    "la_elder_bear_spawn_egg": {
+      "textures": "textures/items/la_elder_bear_spawn_egg"
+    },
+    "la_frost_mammoth_spawn_egg": {
+      "textures": "textures/items/la_frost_mammoth_spawn_egg"
+    },
+    "la_brown_bear_spawn_egg": {
+      "textures": "textures/items/la_brown_bear_spawn_egg"
+    },
+    "la_ringtail_spawn_egg": {
+      "textures": "textures/items/la_ringtail_spawn_egg"
+    },
+    "la_scout_owl_spawn_egg": {
+      "textures": "textures/items/la_scout_owl_spawn_egg"
+    }
+  }
+}

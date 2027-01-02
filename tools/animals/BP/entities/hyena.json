@@ -1,0 +1,442 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "living_animals:hyena",
+      "spawn_category": "monster",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "living_animals:furious": {
+          "type": "bool",
+          "default": false
+        },
+        "living_animals:dark": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    "component_groups": {
+      "living_animals:day": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "must_see_forget_duration": 6,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_fire"
+                  }
+                ]
+              },
+              "max_dist": 16,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_meat"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_fire"
+                  }
+                ]
+              },
+              "max_dist": 40,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_food"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_fire"
+                  }
+                ]
+              },
+              "max_dist": 32,
+              "reevaluate_description": true
+            }
+          ]
+        }
+      },
+      "living_animals:night": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "must_see_forget_duration": 6,
+          "reselect_targets": true,
+          "within_radius": 40,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_fire"
+                  }
+                ]
+              },
+              "max_dist": 26,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_meat"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_fire"
+                  }
+                ]
+              },
+              "max_dist": 40,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_food"
+                  }
+                ],
+                "none_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_fire"
+                  }
+                ]
+              },
+              "max_dist": 32,
+              "reevaluate_description": true
+            }
+          ]
+        }
+      },
+      "living_animals:furious": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "must_see_forget_duration": 6,
+          "reselect_targets": true,
+          "within_radius": 26,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 26
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "looping": false,
+          "time": 8,
+          "time_down_event": {
+            "event": "living_animals:calm",
+            "target": "self"
+          }
+        }
+      },
+      "living_animals:shy": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "max_dist": 8,
+          "max_flee": 16,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "la_fire"
+                  }
+                ]
+              },
+              "max_dist": 8,
+              "walk_speed_multiplier": 1.3,
+              "sprint_speed_multiplier": 1.4
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "hyena",
+          "beast",
+          "monster",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 24,
+        "max": 24
+      },
+      "minecraft:attack": {
+        "damage": 4
+      },
+      "minecraft:movement": {
+        "value": 0.32
+      },
+      "minecraft:follow_range": {
+        "value": 48,
+        "max": 64
+      },
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 1.2
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:variable_max_auto_step": {
+        "base_value": 1.0625,
+        "jump_prevented_value": 0.5625
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/la_hyena.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 6 : 0"
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 4,
+        "speed_multiplier": 1.3,
+        "track_target": true
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "alert_same_type": true
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 12
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "living_animals:day",
+            "living_animals:shy"
+          ]
+        }
+      },
+      "living_animals:at_night": {
+        "sequence": [
+          {
+            "set_property": {
+              "living_animals:dark": true
+            }
+          },
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "living_animals:furious",
+              "value": false
+            },
+            "add": {
+              "component_groups": [
+                "living_animals:night"
+              ]
+            },
+            "remove": {
+              "component_groups": [
+                "living_animals:day"
+              ]
+            }
+          }
+        ]
+      },
+      "living_animals:by_day": {
+        "sequence": [
+          {
+            "set_property": {
+              "living_animals:dark": false
+            }
+          },
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "living_animals:furious",
+              "value": false
+            },
+            "add": {
+              "component_groups": [
+                "living_animals:day"
+              ]
+            },
+            "remove": {
+              "component_groups": [
+                "living_animals:night"
+              ]
+            }
+          }
+        ]
+      },
+      "living_animals:furious": {
+        "add": {
+          "component_groups": [
+            "living_animals:furious"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "living_animals:day",
+            "living_animals:night",
+            "living_animals:shy"
+          ]
+        },
+        "set_property": {
+          "living_animals:furious": true
+        }
+      },
+      "living_animals:calm": {
+        "sequence": [
+          {
+            "add": {
+              "component_groups": [
+                "living_animals:shy"
+              ]
+            },
+            "remove": {
+              "component_groups": [
+                "living_animals:furious"
+              ]
+            },
+            "set_property": {
+              "living_animals:furious": false
+            }
+          },
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "living_animals:dark",
+              "value": true
+            },
+            "add": {
+              "component_groups": [
+                "living_animals:night"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "living_animals:dark",
+              "value": false
+            },
+            "add": {
+              "component_groups": [
+                "living_animals:day"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

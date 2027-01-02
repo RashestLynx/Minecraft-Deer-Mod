@@ -2,7 +2,7 @@ plugins {
 	id 'fabric-loom' version '1.14.10'
 	id 'java'
 }
-base { archivesName = 'deer-mod' }
+base { archivesName = 'living-animals' }
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -13,7 +13,7 @@ dependencies {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = 'deermod-test'
+		modId = 'living_animals_test'
 		eula = true
 	}
 }
@@ -23,5 +23,5 @@ processResources {
 }
 java { sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21; withSourcesJar() }
 tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
-jar { from('LICENSE') { rename { "${it}_deer-mod" } } }
+jar { from('LICENSE') { rename { "${it}_living-animals" } } }
 tasks.named('runGameTest') { doFirst { delete layout.buildDirectory.dir('run/gameTest/world') } }

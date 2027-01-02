@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.40",
+  "living_animals:storm_wolf_trophy": {
+    "sound": "wood"
+  },
+  "living_animals:ember_sabertooth_trophy": {
+    "sound": "wood"
+  },
+  "living_animals:elder_bear_trophy": {
+    "sound": "wood"
+  },
+  "living_animals:frost_mammoth_trophy": {
+    "sound": "wood"
+  }
+}

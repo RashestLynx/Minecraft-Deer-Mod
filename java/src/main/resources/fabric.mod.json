@@ -1,17 +1,19 @@
 {
 	"schemaVersion": 1,
-	"id": "deermod",
+	"id": "living_animals",
+	"provides": ["deermod"],
 	"version": "${version}",
-	"name": "Deer Mod",
-	"description": "Deer to hunt, venison to cook, and rare reindeer you can tame, saddle and fly.",
+	"name": "Living Animals",
+	"description": "Deer, flying reindeer, dire wolves, sabertooths, bears, hyenas, mammoths, owls, ringtails and four giants.",
 	"authors": [],
 	"license": "MIT",
-	"icon": "assets/deermod/icon.png",
+	"icon": "assets/living_animals/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["io.github.deermod.DeerMod"],
-		"client": ["io.github.deermod.client.DeerModClient"]
+		"main": ["io.github.livinganimals.LivingAnimals"],
+		"client": ["io.github.livinganimals.client.LivingAnimalsClient"]
 	},
+	"mixins": ["living_animals.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",

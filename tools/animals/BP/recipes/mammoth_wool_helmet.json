@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "living_animals:mammoth_wool_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "living_animals:mammoth_wool"
+      }
+    ],
+    "pattern": [
+      "PHP",
+      "H H"
+    ],
+    "key": {
+      "P": {
+        "item": "living_animals:mammoth_wool"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "living_animals:mammoth_wool_helmet",
+      "count": 1
+    }
+  }
+}

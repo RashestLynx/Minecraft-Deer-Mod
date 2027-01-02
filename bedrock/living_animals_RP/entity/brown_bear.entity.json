@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "living_animals:brown_bear",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/la_brown_bear"
+      },
+      "geometry": {
+        "default": "geometry.la.brown_bear"
+      },
+      "animations": {
+        "walk": "animation.la.brown_bear",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "scale": "1.2",
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "la_brown_bear_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

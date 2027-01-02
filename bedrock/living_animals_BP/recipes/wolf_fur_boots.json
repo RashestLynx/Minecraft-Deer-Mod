@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "living_animals:wolf_fur_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "living_animals:wolf_pelt"
+      }
+    ],
+    "pattern": [
+      "P P",
+      "H H"
+    ],
+    "key": {
+      "P": {
+        "item": "living_animals:wolf_pelt"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "living_animals:wolf_fur_boots",
+      "count": 1
+    }
+  }
+}

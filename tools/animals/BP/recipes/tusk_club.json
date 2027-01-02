@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "living_animals:tusk_club"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "living_animals:tusk"
+      }
+    ],
+    "pattern": [
+      "T",
+      "F",
+      "/"
+    ],
+    "key": {
+      "T": {
+        "item": "living_animals:tusk"
+      },
+      "F": {
+        "item": "minecraft:string"
+      },
+      "/": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "living_animals:tusk_club",
+      "count": 1
+    }
+  }
+}

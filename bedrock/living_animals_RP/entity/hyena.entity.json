@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "living_animals:hyena",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/la_hyena"
+      },
+      "geometry": {
+        "default": "geometry.la.hyena"
+      },
+      "animations": {
+        "walk": "animation.la.beast.walk",
+        "look": "animation.common.look_at_target",
+        "crouch": "animation.la.beast.crouch",
+        "lie": "animation.la.beast.lie"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.la.beast"
+      ],
+      "spawn_egg": {
+        "texture": "la_hyena_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

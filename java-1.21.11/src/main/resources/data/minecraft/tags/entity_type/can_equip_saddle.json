@@ -1,5 +1,7 @@
 {
   "values": [
-    "deermod:reindeer"
+    "deermod:reindeer",
+    "living_animals:mammoth",
+    "living_animals:sabertooth"
   ]
 }
